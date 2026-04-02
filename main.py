@@ -152,7 +152,6 @@ class QuizGame:
             return value
 
     def get_non_empty_input(self, prompt):
-        """빈 문자열 입력을 방지하는 헬퍼 메서드"""
         while True:
             text = input(prompt).strip()
 
@@ -161,6 +160,21 @@ class QuizGame:
                 continue
 
             return text
+
+    def show_quiz_list(self):
+        """등록된 모든 퀴즈의 질문 목록을 출력"""
+        if not self.quizzes:
+            print("📭 등록된 퀴즈가 없습니다.\n")
+            return
+
+        print(f"\n📋 등록된 퀴즈 목록 (총 {len(self.quizzes)}개)\n")
+        print("-" * 40)
+
+        for idx, quiz in enumerate(self.quizzes, start=1):
+            print(f"[{idx}] {quiz.question}")
+
+        print("-" * 40)
+        print()
 
     def play_quiz(self):
         if not self.quizzes:
@@ -197,7 +211,6 @@ class QuizGame:
         print()
 
     def add_quiz(self):
-        """새로운 퀴즈를 입력받아 리스트에 추가하고 저장"""
         print("\n📌 새로운 퀴즈를 추가합니다.\n")
 
         question = self.get_non_empty_input("문제를 입력하세요: ")
@@ -211,7 +224,7 @@ class QuizGame:
 
         new_quiz = Quiz(question, choices, answer)
         self.quizzes.append(new_quiz)
-        self.save_state()  # 추가 즉시 파일에 저장
+        self.save_state()
 
         print("\n✅ 퀴즈가 추가되었습니다!\n")
 
@@ -223,12 +236,9 @@ class QuizGame:
             if choice == 1:
                 self.play_quiz()
             elif choice == 2:
-                self.add_quiz()  # 2번 메뉴: 퀴즈 추가 기능 연결
+                self.add_quiz()
             elif choice == 3:
-                print(f"--- 현재 퀴즈 목록 ({len(self.quizzes)}개) ---")
-                for i, q in enumerate(self.quizzes, start=1):
-                    print(f"{i}. {q.question}")
-                print()
+                self.show_quiz_list()  # 분리된 목록 출력 메서드 호출
             elif choice == 4:
                 if self.best_score is None:
                     print("아직 기록된 점수가 없습니다.\n")
