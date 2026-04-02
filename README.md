@@ -1,4 +1,6 @@
-# python-quiz-game
+# python-quiz-game-clone
+내용 추가
+
 ### 1. 프로젝트 개요
 
 이 프로젝트는 Python으로 구현한 콘솔 기반 퀴즈 게임입니다.
