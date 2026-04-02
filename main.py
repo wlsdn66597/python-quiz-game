@@ -1,3 +1,6 @@
+import json
+import os
+
 class Quiz:
     def __init__(self, question, choices, answer):
         self.question = question
@@ -69,8 +72,53 @@ def create_default_quizzes():
 
 class QuizGame:
     def __init__(self):
-        self.quizzes = create_default_quizzes()
+        self.state_file = "state.json"
+        self.quizzes = []
         self.best_score = None
+        self.load_state()  # 게임 시작 시 데이터를 불러옵니다.
+
+    def load_state(self):
+        if not os.path.exists(self.state_file):
+            self.quizzes = create_default_quizzes()
+            self.best_score = None
+            print("📂 저장된 파일이 없어 기본 퀴즈로 시작합니다.\n")
+            return
+
+        try:
+            with open(self.state_file, "r", encoding="utf-8") as file:
+                data = json.load(file)
+
+            quiz_data = data.get("quizzes", [])
+            self.quizzes = [Quiz.from_dict(item) for item in quiz_data]
+            self.best_score = data.get("best_score", None)
+
+            if not self.quizzes:
+                self.quizzes = create_default_quizzes()
+
+            print(f"📂 저장된 데이터를 불러왔습니다. (퀴즈 {len(self.quizzes)}개)\n")
+
+        except (json.JSONDecodeError, KeyError, TypeError):
+            print("⚠️ state.json 파일이 손상되어 기본 퀴즈 데이터로 복구합니다.\n")
+            self.quizzes = create_default_quizzes()
+            self.best_score = None
+            self.save_state()
+
+        except OSError:
+            print("⚠️ 파일을 읽는 중 오류가 발생했습니다. 기본 퀴즈로 시작합니다.\n")
+            self.quizzes = create_default_quizzes()
+            self.best_score = None
+
+    def save_state(self):
+        data = {
+            "quizzes": [quiz.to_dict() for quiz in self.quizzes],
+            "best_score": self.best_score
+        }
+
+        try:
+            with open(self.state_file, "w", encoding="utf-8") as file:
+                json.dump(data, file, ensure_ascii=False, indent=4)
+        except OSError:
+            print("⚠️ 데이터를 저장하는 중 오류가 발생했습니다.")
 
     def show_menu(self):
         print("=" * 40)
@@ -109,7 +157,7 @@ class QuizGame:
             choice = self.get_number_input("선택: ", 1, 5)
 
             if choice == 1:
-                print(f"현재 {len(self.quizzes)}개의 문제가 있습니다. 퀴즈 풀기 기능을 구현해 보세요!\n")
+                print(f"현재 {len(self.quizzes)}개의 문제가 있습니다. 퀴즈 풀기 기능을 곧 시작합니다!\n")
             elif choice == 2:
                 print("퀴즈 추가 기능은 아직 구현 전입니다.\n")
             elif choice == 3:
@@ -123,7 +171,8 @@ class QuizGame:
                 else:
                     print(f"현재 최고 기록: {self.best_score}점\n")
             elif choice == 5:
-                print("프로그램을 종료합니다.")
+                self.save_state()  # 종료 전 데이터를 저장합니다.
+                print("📂 데이터를 저장하고 프로그램을 종료합니다.")
                 break
 
 def main():

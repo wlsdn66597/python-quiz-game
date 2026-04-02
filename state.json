@@ -1,0 +1,65 @@
+{
+    "quizzes": [
+        {
+            "question": "Python의 창시자는 누구인가요?",
+            "choices": [
+                "Guido van Rossum",
+                "Linus Torvalds",
+                "James Gosling",
+                "Dennis Ritchie"
+            ],
+            "answer": 1
+        },
+        {
+            "question": "정수형 자료형은 무엇인가요?",
+            "choices": [
+                "str",
+                "bool",
+                "int",
+                "list"
+            ],
+            "answer": 3
+        },
+        {
+            "question": "리스트(list)를 만들 때 사용하는 기호는 무엇인가요?",
+            "choices": [
+                "()",
+                "{}",
+                "[]",
+                "<>"
+            ],
+            "answer": 3
+        },
+        {
+            "question": "조건에 따라 다른 동작을 수행할 때 사용하는 문장은 무엇인가요?",
+            "choices": [
+                "for",
+                "while",
+                "if",
+                "def"
+            ],
+            "answer": 3
+        },
+        {
+            "question": "함수를 정의할 때 사용하는 키워드는 무엇인가요?",
+            "choices": [
+                "func",
+                "define",
+                "class",
+                "def"
+            ],
+            "answer": 4
+        },
+        {
+            "question": "반복 횟수가 정해져 있을 때 자주 사용하는 반복문은 무엇인가요?",
+            "choices": [
+                "if",
+                "for",
+                "try",
+                "class"
+            ],
+            "answer": 2
+        }
+    ],
+    "best_score": null
+}
