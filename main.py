@@ -262,7 +262,7 @@ class QuizGame:
                 self.show_best_score()
             elif choice == 5:
                 self.save_state()
-                print("📂 데이터를 저장하고 프로그램을 종료합니다.")
+                print("프로그램을 종료합니다.")
                 break
 
 def main():
