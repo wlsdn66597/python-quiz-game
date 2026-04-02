@@ -133,7 +133,12 @@ class QuizGame:
 
     def get_number_input(self, prompt, min_value, max_value):
         while True:
-            raw = input(prompt).strip()
+            try:
+                raw = input(prompt).strip()
+            except (KeyboardInterrupt, EOFError):
+                print("\n⚠️ 입력이 중단되었습니다. 현재 상태를 저장하고 종료합니다.")
+                self.save_state()
+                raise SystemExit
 
             if raw == "":
                 print("⚠️ 입력이 비어 있습니다. 다시 입력하세요.\n")
@@ -153,7 +158,12 @@ class QuizGame:
 
     def get_non_empty_input(self, prompt):
         while True:
-            text = input(prompt).strip()
+            try:
+                text = input(prompt).strip()
+            except (KeyboardInterrupt, EOFError):
+                print("\n⚠️ 입력이 중단되었습니다. 현재 상태를 저장하고 종료합니다.")
+                self.save_state()
+                raise SystemExit
 
             if text == "":
                 print("⚠️ 빈 입력은 허용되지 않습니다. 다시 입력하세요.\n")
@@ -176,13 +186,11 @@ class QuizGame:
         print()
 
     def show_best_score(self):
-        """저장된 최고 기록을 계산하여 출력"""
         if self.best_score is None:
             print("🏆 아직 퀴즈를 풀지 않아 최고 점수가 없습니다.\n")
             return
 
         total = len(self.quizzes)
-        # 0으로 나누는 에러 방지 및 백분율 계산
         percent = int((self.best_score / total) * 100) if total > 0 else 0
 
         print(f"🏆 최고 점수: {percent}점 ({total}문제 중 {self.best_score}문제 정답)\n")
@@ -251,15 +259,19 @@ class QuizGame:
             elif choice == 3:
                 self.show_quiz_list()
             elif choice == 4:
-                self.show_best_score()  # 4번 메뉴: 점수 확인 메서드 호출
+                self.show_best_score()
             elif choice == 5:
                 self.save_state()
                 print("📂 데이터를 저장하고 프로그램을 종료합니다.")
                 break
 
 def main():
-    game = QuizGame()
-    game.run()
+    try:
+        game = QuizGame()
+        game.run()
+    except SystemExit:
+        # 프로그램 내부에서 raise SystemExit를 호출했을 때 조용히 종료됩니다.
+        pass
 
 if __name__ == "__main__":
     main()
