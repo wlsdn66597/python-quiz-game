@@ -72,23 +72,23 @@ python main.py
 
 ### 6. 파일 구조
 
-python-quiz-game/<dv>
-├─ [main.py](http://main.py/)<dv>
-├─ [README.md](http://readme.md/)<dv>
-├─ .gitignore<dv>
-├─ state.json<dv>
-└─ docs/<dv>
-    └─ screenshots/<dv>
-        ├─ dev-env.png<dv>
-        ├─ menu.png<dv>
-        ├─ play.png<dv>
-        ├─ add_quiz.png<dv>
-        ├─ list.png<dv>
-        ├─ score.png<dv>
-        ├─ reload.png<dv>
-        ├─ git-log.png<dv>
-        ├─ branch-merge.png<dv>
-        └─ clone-pull.png<dv>
+python-quiz-game/ <dv>
+├─ [main.py](http://main.py/) <dv>
+├─ [README.md](http://readme.md/) <dv>
+├─ .gitignore <dv>
+├─ state.json <dv>
+└─ docs/ <dv>
+    └─ screenshots/ <dv>
+        ├─ dev-env.png <dv>
+        ├─ menu.png <dv>
+        ├─ play.png <dv>
+        ├─ add_quiz.png <dv>
+        ├─ list.png <dv>
+        ├─ score.png <dv>
+        ├─ reload.png <dv>
+        ├─ git-log.png <dv>
+        ├─ branch-merge.png <dv>
+        └─ clone-pull.png <dv>
 
 파일 설명
 - `main.py` : 프로그램의 전체 코드가 들어 있는 메인 파일
