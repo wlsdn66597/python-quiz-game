@@ -1,3 +1,38 @@
+class Quiz:
+    def __init__(self, question, choices, answer):  # init -> __init__으로 수정
+        self.question = question
+        self.choices = choices
+        self.answer = answer
+
+    def display(self, number=None):
+        print("-" * 40)
+        if number is not None:
+            print(f"[문제 {number}]")
+        print(self.question)
+        print()
+
+        for idx, choice in enumerate(self.choices, start=1):
+            print(f"{idx}. {choice}")
+        print()
+
+    def is_correct(self, user_answer):
+        return user_answer == self.answer
+
+    def to_dict(self):
+        return {
+            "question": self.question,
+            "choices": self.choices,
+            "answer": self.answer
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(
+            data["question"],
+            data["choices"],
+            data["answer"]
+        )
+
 def show_menu():
     print("=" * 40)
     print("        🎯 나만의 퀴즈 게임 🎯")
@@ -29,6 +64,9 @@ def get_menu_input():
         return value
 
 def main():
+    # 퀴즈 객체들을 담을 리스트를 미리 만들어둡니다.
+    quizzes = []
+
     while True:
         show_menu()
         choice = get_menu_input()
