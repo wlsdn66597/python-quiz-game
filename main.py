@@ -1,5 +1,5 @@
 class Quiz:
-    def __init__(self, question, choices, answer):  # init -> __init__으로 수정
+    def __init__(self, question, choices, answer):
         self.question = question
         self.choices = choices
         self.answer = answer
@@ -33,55 +33,102 @@ class Quiz:
             data["answer"]
         )
 
-def show_menu():
-    print("=" * 40)
-    print("        🎯 나만의 퀴즈 게임 🎯")
-    print("=" * 40)
-    print("1. 퀴즈 풀기")
-    print("2. 퀴즈 추가")
-    print("3. 퀴즈 목록")
-    print("4. 점수 확인")
-    print("5. 종료")
-    print("=" * 40)
+def create_default_quizzes():
+    return [
+        Quiz(
+            "Python의 창시자는 누구인가요?",
+            ["Guido van Rossum", "Linus Torvalds", "James Gosling", "Dennis Ritchie"],
+            1
+        ),
+        Quiz(
+            "정수형 자료형은 무엇인가요?",
+            ["str", "bool", "int", "list"],
+            3
+        ),
+        Quiz(
+            "리스트(list)를 만들 때 사용하는 기호는 무엇인가요?",
+            ["()", "{}", "[]", "<>"],
+            3
+        ),
+        Quiz(
+            "조건에 따라 다른 동작을 수행할 때 사용하는 문장은 무엇인가요?",
+            ["for", "while", "if", "def"],
+            3
+        ),
+        Quiz(
+            "함수를 정의할 때 사용하는 키워드는 무엇인가요?",
+            ["func", "define", "class", "def"],
+            4
+        ),
+        Quiz(
+            "반복 횟수가 정해져 있을 때 자주 사용하는 반복문은 무엇인가요?",
+            ["if", "for", "try", "class"],
+            2
+        )
+    ]
 
-def get_menu_input():
-    while True:
-        raw = input("선택: ").strip()
-        if raw == "":
-            print("⚠️ 입력이 비어 있습니다. 1~5를 입력하세요.\n")
-            continue
+class QuizGame:
+    def __init__(self):
+        self.quizzes = create_default_quizzes()
+        self.best_score = None
 
-        try:
-            value = int(raw)
-        except ValueError:
-            print("⚠️ 잘못된 입력입니다. 숫자를 입력하세요.\n")
-            continue
+    def show_menu(self):
+        print("=" * 40)
+        print("        🎯 나만의 퀴즈 게임 🎯")
+        print("=" * 40)
+        print("1. 퀴즈 풀기")
+        print("2. 퀴즈 추가")
+        print("3. 퀴즈 목록")
+        print("4. 점수 확인")
+        print("5. 종료")
+        print("=" * 40)
 
-        if value < 1 or value > 5:
-            print("⚠️ 잘못된 입력입니다. 1~5 사이의 숫자를 입력하세요.\n")
-            continue
+    def get_number_input(self, prompt, min_value, max_value):
+        while True:
+            raw = input(prompt).strip()
 
-        return value
+            if raw == "":
+                print("⚠️ 입력이 비어 있습니다. 다시 입력하세요.\n")
+                continue
+
+            try:
+                value = int(raw)
+            except ValueError:
+                print("⚠️ 숫자를 입력해야 합니다.\n")
+                continue
+
+            if value < min_value or value > max_value:
+                print(f"⚠️ {min_value}~{max_value} 사이의 숫자를 입력하세요.\n")
+                continue
+
+            return value
+
+    def run(self):
+        while True:
+            self.show_menu()
+            choice = self.get_number_input("선택: ", 1, 5)
+
+            if choice == 1:
+                print(f"현재 {len(self.quizzes)}개의 문제가 있습니다. 퀴즈 풀기 기능을 구현해 보세요!\n")
+            elif choice == 2:
+                print("퀴즈 추가 기능은 아직 구현 전입니다.\n")
+            elif choice == 3:
+                print(f"--- 현재 퀴즈 목록 ({len(self.quizzes)}개) ---")
+                for i, q in enumerate(self.quizzes, start=1):
+                    print(f"{i}. {q.question}")
+                print()
+            elif choice == 4:
+                if self.best_score is None:
+                    print("아직 기록된 점수가 없습니다.\n")
+                else:
+                    print(f"현재 최고 기록: {self.best_score}점\n")
+            elif choice == 5:
+                print("프로그램을 종료합니다.")
+                break
 
 def main():
-    # 퀴즈 객체들을 담을 리스트를 미리 만들어둡니다.
-    quizzes = []
-
-    while True:
-        show_menu()
-        choice = get_menu_input()
-
-        if choice == 1:
-            print("퀴즈 풀기 기능은 아직 구현 전입니다.\n")
-        elif choice == 2:
-            print("퀴즈 추가 기능은 아직 구현 전입니다.\n")
-        elif choice == 3:
-            print("퀴즈 목록 기능은 아직 구현 전입니다.\n")
-        elif choice == 4:
-            print("점수 확인 기능은 아직 구현 전입니다.\n")
-        elif choice == 5:
-            print("프로그램을 종료합니다.")
-            break
+    game = QuizGame()
+    game.run()
 
 if __name__ == "__main__":
     main()
