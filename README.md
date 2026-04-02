@@ -74,23 +74,23 @@ python main.py
 
 ### 6. 파일 구조
 
-python-quiz-game/ <dv>
-├─ [main.py](http://main.py/) <dv>
-├─ [README.md](http://readme.md/) <dv>
-├─ .gitignore <dv>
-├─ state.json <dv>
-└─ docs/ <dv>
-    └─ screenshots/ <dv>
-        ├─ dev-env.png <dv>
-        ├─ menu.png <dv>
-        ├─ play.png <dv>
-        ├─ add_quiz.png <dv>
-        ├─ list.png <dv>
-        ├─ score.png <dv>
-        ├─ reload.png <dv>
-        ├─ git-log.png <dv>
-        ├─ branch-merge.png <dv>
-        └─ clone-pull.png <dv>
+python-quiz-game/ <br>
+├─ [main.py](http://main.py/) <br>
+├─ [README.md](http://readme.md/) <br>
+├─ .gitignore <br>
+├─ state.json <br>
+└─ docs/ <br>
+    └─ screenshots/ <br>
+        ├─ dev-env.png <br>
+        ├─ menu.png <br>
+        ├─ play.png <br>
+        ├─ add_quiz.png <br>
+        ├─ list.png <br>
+        ├─ score.png <br>
+        ├─ reload.png <br>
+        ├─ git-log.png <br>
+        ├─ branch-merge.png <br>
+        └─ clone-pull.png <br>
 
 파일 설명
 - `main.py` : 프로그램의 전체 코드가 들어 있는 메인 파일
@@ -149,21 +149,21 @@ QuizGame 클래스
 - 프로그램 재실행 시 이전 상태 복원
 
 예시 스키마
-{
-    "quizzes": [
-        {
-            "question":"Python의 창시자는 누구인가요?",
-            "choices": [
-"Guido van Rossum",
-"Linus Torvalds",
-"James Gosling",
-"Dennis Ritchie"
-            ],
-            "answer":1
-        }
-    ],
-    "best_score":3
-}
+{<br>
+    "quizzes": [<br>
+        {<br>
+            "question":"Python의 창시자는 누구인가요?",<br>
+            "choices": [<br>
+"Guido van Rossum",<br>
+"Linus Torvalds",<br>
+"James Gosling",<br>
+"Dennis Ritchie"<br>
+            ],<br>
+            "answer":1<br>
+        }<br>
+    ],<br>
+    "best_score":3<br>
+}<br>
 
 필드 설명
 - `quizzes` : 저장된 퀴즈 목록
@@ -203,14 +203,14 @@ QuizGame 클래스
 
 실행 결과 스크린샷은 아래 경로에 저장합니다.
 
-- `docs/screenshots/dev-env.png`
-- `docs/screenshots/menu.png`
-- `docs/screenshots/play.png`
-- `docs/screenshots/add_quiz.png`
-- `docs/screenshots/list.png`
-- `docs/screenshots/score.png`
-- `docs/screenshots/reload.png`
-- `docs/screenshots/git-log.png`
+- ![dev-env](`docs/screenshots/dev-env.png`)
+- ![menu](`docs/screenshots/menu.png`)
+- ![play](`docs/screenshots/play.png`)
+- ![add_quiz](`docs/screenshots/add_quiz.png`)
+- ![list](`docs/screenshots/list.png`)
+- ![score](`docs/screenshots/score.png`)
+- ![reload](`docs/screenshots/reload.png`)
+- ![git-log](`docs/screenshots/git-log.png`)
 
 ### 12. 느낀 점
 
