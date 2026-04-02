@@ -151,6 +151,17 @@ class QuizGame:
 
             return value
 
+    def get_non_empty_input(self, prompt):
+        """빈 문자열 입력을 방지하는 헬퍼 메서드"""
+        while True:
+            text = input(prompt).strip()
+
+            if text == "":
+                print("⚠️ 빈 입력은 허용되지 않습니다. 다시 입력하세요.\n")
+                continue
+
+            return text
+
     def play_quiz(self):
         if not self.quizzes:
             print("📭 등록된 퀴즈가 없습니다.\n")
@@ -175,7 +186,6 @@ class QuizGame:
         print("=" * 40)
         print(f"🏆 결과: {len(self.quizzes)}문제 중 {correct_count}문제 정답! ({score_percent}점)")
 
-        # 최고 점수 갱신 로직 (정답 개수 기준)
         if self.best_score is None or correct_count > self.best_score:
             self.best_score = correct_count
             self.save_state()
@@ -186,15 +196,34 @@ class QuizGame:
         print("=" * 40)
         print()
 
+    def add_quiz(self):
+        """새로운 퀴즈를 입력받아 리스트에 추가하고 저장"""
+        print("\n📌 새로운 퀴즈를 추가합니다.\n")
+
+        question = self.get_non_empty_input("문제를 입력하세요: ")
+
+        choices = []
+        for i in range(1, 5):
+            choice_text = self.get_non_empty_input(f"선택지 {i}: ")
+            choices.append(choice_text)
+
+        answer = self.get_number_input("정답 번호 (1-4): ", 1, 4)
+
+        new_quiz = Quiz(question, choices, answer)
+        self.quizzes.append(new_quiz)
+        self.save_state()  # 추가 즉시 파일에 저장
+
+        print("\n✅ 퀴즈가 추가되었습니다!\n")
+
     def run(self):
         while True:
             self.show_menu()
             choice = self.get_number_input("선택: ", 1, 5)
 
             if choice == 1:
-                self.play_quiz()  # 1번 선택 시 퀴즈 풀기 시작
+                self.play_quiz()
             elif choice == 2:
-                print("퀴즈 추가 기능은 아직 구현 전입니다.\n")
+                self.add_quiz()  # 2번 메뉴: 퀴즈 추가 기능 연결
             elif choice == 3:
                 print(f"--- 현재 퀴즈 목록 ({len(self.quizzes)}개) ---")
                 for i, q in enumerate(self.quizzes, start=1):

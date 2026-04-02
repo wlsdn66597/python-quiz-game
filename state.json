@@ -59,7 +59,17 @@
                 "class"
             ],
             "answer": 2
+        },
+        {
+            "question": "대한민수도는?",
+            "choices": [
+                "서울",
+                "부산",
+                "대전",
+                "강릉"
+            ],
+            "answer": 1
         }
     ],
-    "best_score": null
+    "best_score": 5
 }
