@@ -162,7 +162,6 @@ class QuizGame:
             return text
 
     def show_quiz_list(self):
-        """등록된 모든 퀴즈의 질문 목록을 출력"""
         if not self.quizzes:
             print("📭 등록된 퀴즈가 없습니다.\n")
             return
@@ -175,6 +174,18 @@ class QuizGame:
 
         print("-" * 40)
         print()
+
+    def show_best_score(self):
+        """저장된 최고 기록을 계산하여 출력"""
+        if self.best_score is None:
+            print("🏆 아직 퀴즈를 풀지 않아 최고 점수가 없습니다.\n")
+            return
+
+        total = len(self.quizzes)
+        # 0으로 나누는 에러 방지 및 백분율 계산
+        percent = int((self.best_score / total) * 100) if total > 0 else 0
+
+        print(f"🏆 최고 점수: {percent}점 ({total}문제 중 {self.best_score}문제 정답)\n")
 
     def play_quiz(self):
         if not self.quizzes:
@@ -238,12 +249,9 @@ class QuizGame:
             elif choice == 2:
                 self.add_quiz()
             elif choice == 3:
-                self.show_quiz_list()  # 분리된 목록 출력 메서드 호출
+                self.show_quiz_list()
             elif choice == 4:
-                if self.best_score is None:
-                    print("아직 기록된 점수가 없습니다.\n")
-                else:
-                    print(f"현재 최고 기록: {self.best_score}문제 정답\n")
+                self.show_best_score()  # 4번 메뉴: 점수 확인 메서드 호출
             elif choice == 5:
                 self.save_state()
                 print("📂 데이터를 저장하고 프로그램을 종료합니다.")
